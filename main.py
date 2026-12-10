@@ -21,9 +21,15 @@ def main():
     body = text.strip()
     if not body or len(body) > 700:
         raise SystemExit("letter must be 1-700 characters")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(text)
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    if written != text:
+        raise SystemExit("entry.txt does not match the letter")
 
 if __name__ == "__main__":
     main()
